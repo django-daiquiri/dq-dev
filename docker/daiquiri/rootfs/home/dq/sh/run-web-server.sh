@@ -12,8 +12,8 @@ if [[ -z "$(ps aux | grep "[g]unicorn")" ]]; then
             --log-file=/dev/stdout \
             --access-logfile=/dev/stdout \
             --worker-class gthread \
-            --workers 2 \
-            --threads 8 \
+            --workers 4 \
+            --threads 2 \
             config.wsgi:application
     else
         # django dev server for development, has auto reload, does not cache

@@ -14,6 +14,8 @@ if [[ -z "$(ps aux | grep "[g]unicorn")" ]]; then
             --worker-class gthread \
             --workers 4 \
             --threads 2 \
+            --max-requests 1000 \
+            --max-requests-jitter 100 \
             config.wsgi:application
     else
         # django dev server for development, has auto reload, does not cache

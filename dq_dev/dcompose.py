@@ -157,6 +157,8 @@ class DCompose:
                     '../../../docker/' + service
                 )
                 self.dcyaml['services'][c]['container_name'] = self.nam_con(service)
+                if service == 'pgapp':
+                    self.dcyaml['services'][c]['shm_size'] = '256m'
                 self.dcyaml['services'][c]['ulimits'] = {
                     'nofile': {'soft': 65536, 'hard': 65536}
                 }
